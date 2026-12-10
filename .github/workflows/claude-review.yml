@@ -27,4 +27,6 @@ jobs:
       pr_number: ${{ github.event.pull_request.number || inputs.pr_number }}
       model: ${{ inputs.model || 'claude-opus-5-5' }}
       review_focus: ""
-    secrets: inherit
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENBRAIN_READONLY_DB_URL: ${{ secrets.OPENBRAIN_READONLY_DB_URL }}
