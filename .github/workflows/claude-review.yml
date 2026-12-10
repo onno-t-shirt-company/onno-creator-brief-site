@@ -1,0 +1,30 @@
+# Calls the shared reviewer in onno-t-shirt-company/github-agents. Edit that repo, not this file.
+name: Claude PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to review
+        required: true
+        type: string
+      model:
+        description: Claude model ID (default claude-opus-5-5)
+        required: false
+        default: claude-opus-5-5
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    uses: onno-t-shirt-company/github-agents/.github/workflows/review.yml@main
+    with:
+      pr_number: ${{ github.event.pull_request.number || inputs.pr_number }}
+      model: ${{ inputs.model || 'claude-opus-5-5' }}
+      review_focus: ""
+    secrets: inherit

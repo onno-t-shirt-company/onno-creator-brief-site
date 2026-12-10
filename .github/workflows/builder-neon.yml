@@ -1,0 +1,36 @@
+# Calls the shared Neon builder in onno-t-shirt-company/github-agents. Edit that repo, not this file.
+name: Headless Builder (Neon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      work_order:
+        description: Work order (string; newline characters are preserved)
+        required: true
+        type: string
+      model:
+        description: Antigravity model identifier (default plain Neon, high effort)
+        required: true
+        default: gemini-4-neon-high
+        type: string
+      branch_name:
+        description: New output branch (not main; at most 200 characters)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  build:
+    uses: onno-t-shirt-company/github-agents/.github/workflows/builder-neon.yml@main
+    with:
+      work_order: ${{ inputs.work_order }}
+      model: ${{ inputs.model }}
+      branch_name: ${{ inputs.branch_name }}
+      apt_packages: ""
+      after_push_workflow: ""
+    secrets: inherit
