@@ -33,4 +33,6 @@ jobs:
       branch_name: ${{ inputs.branch_name }}
       apt_packages: ""
       after_push_workflow: ""
-    secrets: inherit
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENBRAIN_READONLY_DB_URL: ${{ secrets.OPENBRAIN_READONLY_DB_URL }}
