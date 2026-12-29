@@ -18,9 +18,12 @@ brief.onno.com is where ONNO briefs outside creators (Instagram, TikTok) and ad 
 
 ## Content
 - All page copy lives in content files (Markdown), not inside components, so copy can change without touching code.
-- Do not invent ONNO facts, rates, claims or rules. Jack supplies the content. Use clearly marked placeholders until then.
+- Do not invent ONNO facts, rates, claims or rules. Elyse and Jack supply the content. Use clearly marked placeholders until then.
 
 ## Repository rules
 - Names say plainly what a thing is.
-- Every change goes through a pull request. Claude reviews the full diff. Jack approves every merge to main.
+- Elyse runs this site day to day. Elyse and Jack can both make and merge changes.
+- Every change goes on a new branch and through a pull request. Never push straight to main.
+- Check the Vercel preview on a computer and a phone before merging. No separate AI review is required for this repository.
 - No credentials in code or in any file. Environment variable names only.
+- This repository is meant to be public. Anyone can read its files, drafts, pull requests and old versions. Never add creator pay, contract terms, private contact details or internal ONNO information.
